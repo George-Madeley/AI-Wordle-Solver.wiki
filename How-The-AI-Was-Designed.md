@@ -24,7 +24,7 @@ The best AI to use is a knowledge-based AI (the same kind used to beat Mine Swee
 
 #### Filtering Out Words
 
-To begin, we create a text file containing every five-letter word (or as best as possible). We create an agent class which, upon initialization, reads each word in the text file, verifies that they are a valid five letter word, and then stores them within a LinkedList (I chose a LinkedList because I am currently taking a Data Structures and Algorithms course in Python and wanted to apply my knowledge). Next, we build a method that gets a random word from this linked list. When we enter this random word, we receive the information on whether a letter is in the goal word and is that letter is in the correct position. We then add this to our knowledge then filter out any words from our linked list that do not meet those conditions. We then pull another random word from the linked list of all possible goal words and rinse and repeat.
+To begin, we create a text file containing every five-letter word (or as best as possible). We create an agent class which, upon initialization, reads each word in the text file, verifies that they are a valid five letter word, and then stores them within a LinkedList (I chose a LinkedList because I am currently taking a Data Structures and Algorithms course in Python and wanted to apply my knowledge). Next, we build a method that gets a random word from this linked list. When we enter this random word, we receive the information on whether a letter is in the goal word and if that letter is in the correct position. We then add this to our knowledge then filter out any words from our LinkedList that do not meet those conditions. We then pull another random word from the linked list of all possible goal words and rinse and repeat.
 
 This proves to be effective however, each time, we are just getting a random word, surely we can do better than that.
 
@@ -60,7 +60,7 @@ Once our agent has calculated the number of occurrences of each letter in each p
 
 **NOTE:** These are not the actual values.
 
-The word with the best score is the best word to use. I designed the system so that the agent would recalculate each letter's number of occurrences and each word score after every time the agent enters a word and receives the new conditions. This way, the agent picks the best word for each scenario.
+The word with the best score is the best word to use. I designed the system so that the agent would recalculate each letter's number of occurrences and each word's score after every time the agent enters a word and receives the new conditions. This way, the agent picks the best word for each scenario.
 
 This in theory works very effectively however, there is one problem that I have termed the *-IGHT* (pronounced 'ite' or ee-t-ah).
 
@@ -68,15 +68,17 @@ This in theory works very effectively however, there is one problem that I have 
 
 First off, what is this problem? This problem occurs when the goal word ends in 'ight'. This is because there are a lot of five-letter words that end in 'ight' ('light', 'tight', 'might', 'night', 'sight', 'fight', 'right', and 'eight'). Because there are more than six words, our agent, in the worst-case scenario, cannot brute force its way to the goal word. Why though?
 
-In an example, lets say the goal word was 'eight'. In our current system, if the enters 'sight' as the first attempt, the agent builds its knowledge base then filters out any word that does not end in 'ight'. If the agent then enters any of the following words in and order: 'might', 'night', 'light', 'right', and 'fight', they will only filter out itself, and eventually, the agent will lose (worst-case scenario).
+In an example, let's say the goal word was 'eight'. In our current system, if the enters 'sight' as the first attempt, the agent builds its knowledge base then filters out any word that does not end in 'ight'. If the agent then enters any of the following words in and order: 'might', 'night', 'light', 'right', and 'fight', the agent will only filter out the word it entered, and eventually the agent will lose (worst-case scenario).
 
 ![-ight lose example, By Akilan](https://pbs.twimg.com/media/FKaZ40sXMAEl7gE?format=jpg&name=4096x4096)
 
 **Figure 2** - Wordle -ight example. [3]
 
-Now, there is a much more efficient way to go about this problem by using the word 'later'. If after the first guess, the agent entered 'later', Wordle would tell it what letters in 'later' are in the goal word. In this case, it would say that 'l', 'a', 't', and 'r' are not in the goal word but 'e' is, therefore, 'eight' would be the last word in the list of the all possible words be the third and final attempt. However, the question is, when would the agent know to pick 'later' and other words in similar situations? (because we can't hardcode this answer into the agent). We do it based on the knowledge each word provides.
+Now, there is a much more efficient way to go about this problem by using the word 'later'. If after the first guess, the agent entered 'later', Wordle would tell it what letters in 'later' are in the goal word. In this case, it would say that 'l', 'a', 't', and 'r' are not in the goal word but 'e' is, therefore, 'eight' would be the goal word. However, the question is, when would the agent know to pick 'later' and other words in similar situations? (because we can't hardcode this answer into the agent). We do it based on the knowledge each word provides.
 
-Every time the agent enters a word, it learns a number of things. The first time it enters a word, it learns the things: 'Is this letter in the goal word?' and 'Is this letter in the correct position?' for all five letters. In the -ight example [3] above, every time the player entered in 'might', 'fight', 'right'... they were only learning one thing: "Is this letter in the goal word?" (they would not be learning if that letter is in the correct position as there is only one position remaining). However, if instead, they entered in 'later', they would learn up to nine things.
+#### Knowledge Score
+
+Every time the agent enters a word, it learns a number of things. The first time it enters a word, it learns ten things: 'Is this letter in the goal word?' and 'Is this letter in the correct position?' for all five letters. In the -ight example [3] above, every time the player entered in 'might', 'fight', 'right'... they were only learning one thing: "Is this letter in the goal word?" (they would not be learning if that letter is in the correct position as there is only one position remaining). However, if instead, they entered in 'later', they would learn up to nine things.
 
 I could replace the scoring by occurrences system with scoring by knowledge system however, it causes a new problem to efficiency. Using the knowledge method, the agent would use the first five attempts to use every letter possible, then in the final attempt, it would, or would not, guess the goal word.
 
@@ -87,13 +89,40 @@ I could replace the scoring by occurrences system with scoring by knowledge syst
     uvwxy
     GOAL WORD HERE
 
-This is under the assumption of the best-case scenario where the agent knows five words which in total use 25 letters of the alphabet. Even with this method, there is a chance that the agent will get the right letters but in the incorrect place. So, how can this issue be solved? We need to improve how the agent scores based on knowledge.
+Even with this method, there is a chance that the agent will get the right letters but in the incorrect place. So, how can this issue be solved? We need to improve how the agent scores based on knowledge. To do this, the agent needs to infer as much knowledge as possible from the information already known.
 
 Earlier, I stated that 'later' would get a score of nine, however, that is not the case. In example [3], there was only one letter that needed to be known, as a result, the agent already knows the position for that letter. therefore, 'later' would get a score, at most, of five. But this still does not solve our problem. So what else needs to be done?
 
 The agent is a knowledge-based AI and the key part about this type of AI is that it infers information based on what it already knows. In this, it already knows every five-letter word in the English lexicon (ideally). If the agent guesses the word 'enjoy' and Wordle informs it that 'j' is in the goal word, even though we did not use the letter 'x', we know that 'x' would not be in the goal word because there is no five letter word with both 'j' and 'x'. As a result, if the agent were to guess 'beaux' for its second attempt, the letter 'x' would provide zero-knowledge.
 
 So in the -ight example, after the agent guesses sight, the list of possible words would only consist of words ending in -ight. These words are as follows: 'tight', 'might', 'night', 'light', 'fight', 'right', and 'eight'. Each one would get a knowledge score of one. However, because the last letter could be 't', 'm', 'n', 'l', 'f', 'r', or 'e', any other letter such 'b' or 'd' would provide zero-knowledge. Therefore, if the agent ranked every word it knew based on its score by knowledge, a word such as later would be placed very high with a score of four (the agent knows 'a' is not one of the possible letters and therefore it does not contribute to that words knowledge score).
+
+These are some examples of how the agent can infer knowledge based on the information it already knows. There are four ways in which the agent can infer knowledge:
+
+- Finds more letters not in goal by scanning through all possible goal words and finding letters, not in any of the possible goal words.
+- Finds more letters not in a certain position by finding locations where a given letter never appears in all possible words. It will do this for every letter of the alphabet.
+- Finds more letters that are in the goal word by scanning through all possible words and finds letters common letters.
+
+By using inference, our agent can efficiently useless words in total by using words that provide it with the most amount of relevant information.
+
+#### Using knowledge and score together
+
+The first word we guess will always provide ten pieces of new knowledge, therefore, it would be better to use the word that contains the letters with the most amount of occurrences.
+
+In addition to this, if the agent ever picks a word that provides zero new knowledge, the agent should then pick a word from the list of possible goal words which contain the letters with the most amount of occurrences.
+
+### Testing
+
+The agent was tested using 530 words and only failed eight. Therefore, a success rate of 98.4906%. The agent took on average 4.0434 attempts to solve each word. The words that the agent failed to solve are:
+
+- tally
+- laura
+- laxly
+- gayly
+- fatly
+- bally
+- aloof
+- along
 
 ## References
 
