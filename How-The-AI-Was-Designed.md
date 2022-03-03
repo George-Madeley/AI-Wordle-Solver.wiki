@@ -1,7 +1,3 @@
-# AI-Wordle-Solver
-
-An AI that attempts to solve Wordle problems.
-
 ## Method
 
 I created this AI which attempts to solve Wordle problems.
