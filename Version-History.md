@@ -1,5 +1,29 @@
 ## Version History
 
+### v1.3.3
+
+- IT WORKS!!!
+- First successful test of the AI solving a WORDLE with no human interface.
+- Created main.py to run the AI after the player has pressed `ESC` informing the AI you are ready.
+- Created feature where the player has to press `enter` to enter the word and after a few seconds, the AI will enter the next word (this is to accommodate animation time).
+- Created launch.json setting to run the game via CMD (To test if the AI can guess all words), and a Wordle one (To test the AI against an actual Wordle).
+
+### v1.3.2
+
+- Can now infer which letters are in the word and their position using the colors.
+
+### v1.3.1
+
+- Can now read colors from the images.
+
+### v1.3.0
+
+- Created ReadImage branch
+- Created global tuple variables used to find wordle game on the screen.
+- Created the `ReadImage()` method in Agent.py used to read data from a given image.
+- Created `__DivideImage()` method in Agent.py which divides up a given image into 30 smaller images representing each character in Wordle/
+- Added a Version History file.
+
 ### v1.2.2
 
 - Tested the agent completely.
