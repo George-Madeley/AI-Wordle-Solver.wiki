@@ -53,7 +53,7 @@ The word with the best score is the best word to use. I designed the system so t
 
 This in theory works very effectively however, there is one problem that I have termed the *-IGHT* problem.
 
-#### The -IGHT problem
+### The -IGHT problem
 
 First off, what is this problem? This problem occurs when the goal word ends in 'ight'. This is because there are a lot of five-letter words that end in 'ight' ('light', 'tight', 'might', 'night', 'sight', 'fight', 'right', and 'eight'). Because there are more than six words, our agent, in the worst-case scenario, cannot brute force its way to the goal word. Why though?
 
