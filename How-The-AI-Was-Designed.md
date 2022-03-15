@@ -12,9 +12,7 @@ Wordle, created by Josh Wardle, is a game in which the play has to guess a five-
 
 The game illustrates this information by the means of three colors: Grey, Yellow, and Green respectfully. (See Example Below):
 
-<div style="text-align:center;">
-<img src="https://i.guim.co.uk/img/media/abc404c534600f677b795b7c67577ee41290ba58/49_0_1090_654/master/1090.jpg?width=620&quality=45&auto=format&fit=max&dpr=2&s=528586bcd5923959979f35d34eae2102" alt="Wordle Example, By The Guardian" width="250" style="text-align:center;" />
-</div>
+<img src="https://i.guim.co.uk/img/media/abc404c534600f677b795b7c67577ee41290ba58/49_0_1090_654/master/1090.jpg?width=620&quality=45&auto=format&fit=max&dpr=2&s=528586bcd5923959979f35d34eae2102" alt="Wordle Example, By The Guardian" width="250" />
 
 **Figure 1** - Wordle Game example. [1]
 
@@ -72,7 +70,7 @@ First off, what is this problem? This problem occurs when the goal word ends in 
 
 In an example, let's say the goal word was 'eight'. In our current system, if the enters 'sight' as the first attempt, the agent builds its knowledge base then filters out any word that does not end in 'ight'. If the agent then enters any of the following words in and order: 'might', 'night', 'light', 'right', and 'fight', the agent will only filter out the word it entered, and eventually the agent will lose (worst-case scenario).
 
-![-ight lose example, By Akilan](https://pbs.twimg.com/media/FKaZ40sXMAEl7gE?format=jpg&name=4096x4096)
+<img src="https://pbs.twimg.com/media/FKaZ40sXMAEl7gE?format=jpg&name=4096x4096" alt="-ight lose example" width="250" />
 
 **Figure 2** - Wordle -ight example. [3]
 
