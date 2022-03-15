@@ -12,7 +12,7 @@ Wordle, created by Josh Wardle, is a game in which the play has to guess a five-
 
 The game illustrates this information by the means of three colors: Grey, Yellow, and Green respectfully. (See Example Below):
 
-![Wordle Example, By The Guardian](https://i.guim.co.uk/img/media/abc404c534600f677b795b7c67577ee41290ba58/49_0_1090_654/master/1090.jpg?width=620&quality=45&auto=format&fit=max&dpr=2&s=528586bcd5923959979f35d34eae2102 | width=250)
+<img src="https://i.guim.co.uk/img/media/abc404c534600f677b795b7c67577ee41290ba58/49_0_1090_654/master/1090.jpg?width=620&quality=45&auto=format&fit=max&dpr=2&s=528586bcd5923959979f35d34eae2102" alt="Wordle Example, By The Guardian" width="250" />
 
 **Figure 1** - Wordle Game example. [1]
 
