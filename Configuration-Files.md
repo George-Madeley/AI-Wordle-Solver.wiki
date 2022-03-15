@@ -1,5 +1,3 @@
-# Configuration Files
-
 This page documents the reasoning behind each value within the configuration.json files. Change these values at your own risk. If you still do not understand these values, ask me questions about them in the discussions section.
 
 **NOTE:** The default are the values are used for a 4K monitor with default chrome zoom.
