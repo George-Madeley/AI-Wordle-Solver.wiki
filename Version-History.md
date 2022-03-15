@@ -1,5 +1,61 @@
 ## Version History
 
+### v1.5.1
+
+- Updated code docStrings.
+
+### v1.5.0
+
+- Refactored code.
+- `CalculateOccuranceScores()` now calculates score based on letter position as well.
+- `CharacterInfo.py` class has been removed.
+- `WordList.py` class has been removed and incorporated into `KnowledgeBase.py`
+- Renamed `RemoveDuplicateWords.py` to `utils.py`. No longer runs `RemoveDuplicateWords()` on launch.
+- Fixed issue where program still prioritizes words with the highest knowledge score despite being only one possible word left.
+
+### v1.4.5
+
+- Moved `RemoveDuplicates`  into its own python file and gave its own test configuration.
+- Combined `Test.py`, `Wordle.py`, and `WordleUnlimited.py` into one python file called `Main.py`. Each one can be called using arguments in the command line.
+
+### v1.4.4
+
+- Added more records to the Wordle Unlimited test files.
+
+### v1.4.3
+
+- Created a system that generates the emoji diagram for the record.
+- Created a config system to load data from a config JSON file instead of the values hardcoded into the program.
+- Replaced Main.py with a Wordle.py for Wordle and WordleUnlimited.py for Wordle Unlimited.
+- Created an automatic data recording system for Wordle Unlimited.
+- Reorganised the project directory.
+
+### v1.4.2
+
+- Improved test.py to now record tests that passed and failed to text file.
+
+### v1.4.1
+
+- Added function to Main.py to remove any duplicates from ListOfWords.txt
+- Added 10,000 words to the LiistOfWords.txt which were grabbed from <https://word.tips/five-letter-words/>
+
+### v1.4.0
+
+- Fixed an issue due to double letters. If the agent entered a word with a double letter but the goal did not contain any double letters, one of the double letters would have been added to the list of letters, not in the goal word. This caused all goal words to be removed. Now, before a letter is added to the list of letters, not in the goal word, it checks if that letter is in the list of letters in goal and in the list of letters in goal in the correct position.
+
+### v1.3.6
+
+- The agent now has a method to record the results of the Wordle game to a text file called Record.txt.
+
+### v1.3.5
+
+- Added the ability to remove words from the known list.
+- The agent removes words that are invalid automatically.
+
+### v1.3.4
+
+- Added the ability to add a new word to the ListOfWords.txt if the agent loses a game due to not knowing the word (Unfortunately, this can not be done automatically as by tesseract has a difficult time detecting letters from screenshots of Wordle).
+
 ### v1.3.3
 
 - IT WORKS!!!
@@ -10,7 +66,7 @@
 
 ### v1.3.2
 
-- Can now infer which letters are in the word and their position using the colors.
+- Can now infer which letters are in the goal word and their position using the colors.
 
 ### v1.3.1
 
